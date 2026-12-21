@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0e472c">
+<title>မဒ်ရစဟ်နူရုလ်ကုရ်အာန် — ကဆွီဒဟ် စုစည်းမှု</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./logo.png">
+<link rel="apple-touch-icon" href="./logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0e472c;
+    --primary-dark: #09301d;
+    --gold: #c59b27;
+    --gold-light: #f4df9e;
+    --bg: #f4f7f4;
+    --card: #ffffff;
+    --text: #163326;
+    --muted: #5b7065;
+    --highlight-bg: #eef7f1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Noto Sans Myanmar', 'Noto Naskh Arabic', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 148px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 14px 16px;
+    border-bottom: 3.5px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.16);
+  }
+  .header-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .brand img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1.5px solid var(--gold-light);
+    object-fit: contain;
+    padding: 2px;
+  }
+  .brand-text .ar {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.2;
+  }
+  .brand-text .my {
+    font-size: 12.5px;
+    color: #e4efe8;
+  }
+  .back-btn {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid var(--gold-light);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 18px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: none;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 16px 14px;
+  }
+  /* HOME / TOC VIEW */
+  .hero {
+    background: #fff;
+    border: 1.5px solid #d4dec9;
+    border-top: 4px solid var(--gold);
+    border-radius: 14px;
+    padding: 22px 16px;
+    text-align: center;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .hero img {
+    width: 82px;
+    height: 82px;
+    margin-bottom: 10px;
+    object-fit: contain;
+  }
+  .hero h1 {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 32px;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .hero .sub {
+    font-size: 15px;
+    font-weight: 700;
+    color: #8a6c16;
+    margin-bottom: 8px;
+  }
+  .hero .year {
+    display: inline-block;
+    background: #f9f3e1;
+    border: 1px solid var(--gold);
+    color: var(--primary);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 16px;
+  }
+  .toc-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 6px 0 12px 2px;
+    padding-left: 10px;
+    border-left: 4px solid var(--gold);
+  }
+  .q-card {
+    background: #fff;
+    border: 1px solid #d4dec9;
+    border-left: 5px solid var(--primary);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 11px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .q-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(14,71,44,0.1);
+  }
+  .q-num {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #eef5f0;
+    border: 1.5px solid var(--gold);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .q-info { flex: 1; min-width: 0; }
+  .q-ar {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.3;
+  }
+  .q-my {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #2f5240;
+    margin-top: 2px;
+  }
+  .q-meta {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .q-play {
+    font-size: 18px;
+    color: var(--gold);
+  }
+  /* PLAYER VIEW */
+  #playerView { display: none; }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .btn {
+    border: 1px solid var(--gold);
+    background: #fff;
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn.active, .btn:hover { background: var(--primary); color: #fff; }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .qasidah-header {
+    text-align: center;
+    margin-bottom: 12px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #d4dec9;
+  }
+  .qasidah-header .ar {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--primary);
+    direction: rtl;
+  }
+  .qasidah-header .my {
+    font-size: 13.5px;
+    color: #556b5f;
+    margin-top: 3px;
+  }
+  .line-card {
+    background: #fff;
+    border: 1px solid #dce5de;
+    border-right: 4px solid transparent;
+    border-radius: 12px;
+    padding: 13px 15px;
+    margin-bottom: 9px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .line-card.active {
+    background: var(--highlight-bg);
+    border-color: var(--gold);
+    border-right: 5px solid var(--primary);
+    box-shadow: 0 4px 14px rgba(14,71,44,0.14);
+    transform: scale(1.012);
+  }
+  .line-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+  .line-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: #7c6010;
+    background: #f9f3e1;
+    border: 1px solid #e6cf8a;
+    padding: 1px 7px;
+    border-radius: 10px;
+  }
+  .line-time {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: monospace;
+  }
+  .line-ur {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 21px;
+    line-height: 1.7;
+    color: var(--primary);
+    direction: rtl;
+    text-align: right;
+    font-weight: 600;
+  }
+  .line-my {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #3a5246;
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px dashed #d7e2da;
+  }
+  .player-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #fff;
+    border-top: 3px solid var(--gold);
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.12);
+    padding: 10px 14px 14px;
+    z-index: 40;
+    display: none;
+  }
+  .player-inner { max-width: 780px; margin: 0 auto; }
+  audio { width: 100%; height: 38px; margin-bottom: 5px; }
+  .player-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .sync-badge {
+    background: #eef5f0;
+    color: var(--primary);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .sync-btn {
+    background: #f9f3e1;
+    border: 1px solid var(--gold);
+    color: #7c6010;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sync-btn.recording {
+    background: #d9534f;
+    color: #fff;
+    border-color: #d9534f;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand" onclick="goHome()">
+      <img src="./logo.png" alt="Logo" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <div class="ar">مدرسة نور القرآن</div>
+        <div class="my">မဒ်ရစဟ်နူရုလ်ကုရ်အာန်</div>
+      </div>
+    </div>
+    <button class="back-btn" id="backBtn" onclick="goHome()">← မာတိကာ</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- HOME / TOC -->
+  <div id="homeView">
+    <div class="hero">
+      <img src="./logo.png" alt="School Logo" onerror="this.style.display='none'">
+      <h1>قصيدة</h1>
+      <div class="sub">ကဆွီဒဟ် စုစည်းမှု (Interactive Audio App)</div>
+      <div class="year">١٤٤٧ – ١٤٤٨ هـ &nbsp;|&nbsp; 2026 – 2027 AD</div>
+    </div>
+
+    <div class="toc-title">မာတိကာ (ဖွင့်ရန် နှိပ်ပါ)</div>
+    <div id="tocList"></div>
+  </div>
+
+  <!-- PLAYER VIEW -->
+  <div id="playerView">
+    <div class="toolbar">
+      <label class="btn btn-gold" for="mp3Picker">📂 MP3 ဖိုင်ရွေးရန်</label>
+      <input type="file" id="mp3Picker" accept="audio/*" style="display:none">
+      <button class="btn active" id="toggleBoth" onclick="setView('both')">Urdu + Myanmar</button>
+      <button class="btn" id="toggleUr" onclick="setView('ur')">Urdu သီးသန့်</button>
+      <button class="btn" id="toggleMy" onclick="setView('my')">Myanmar သီးသန့်</button>
+      <a class="btn" id="driveLinkBtn" href="#" target="_blank">☁️ Drive</a>
+    </div>
+
+    <div class="qasidah-header">
+      <div class="ar" id="pTitleAr"></div>
+      <div class="my" id="pTitleMy"></div>
+    </div>
+
+    <div id="lyricsBox"></div>
+  </div>
+</div>
+
+<div class="player-bar" id="playerBar">
+  <div class="player-inner">
+    <audio id="audioPlayer" controls preload="metadata"></audio>
+    <div class="player-status">
+      <span class="sync-badge" id="statusText">အဆင်သင့် — Play နှိပ်ပါ</span>
+      <div>
+        <button class="sync-btn" id="autoSyncBtn" onclick="toggleSyncMode()">⏱️ Sync ပြန်ချိန်</button>
+        <button class="sync-btn" id="exportBtn" style="display:none" onclick="copyTimestamps()">📋 Copy</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const qasidahs = [
+  {
+    id: "tarana",
+    num: "၁",
+    ar: "ترانہِ مدرسہ نور القرآن",
+    my: "သရာနာ-အေ မဒ်ရစဟ် နူရုလ်ကုရ်အာန်",
+    meta: "Urdu & Myanmar Lyrics",
+    audioFile: "./audio/tarana.mp3",
+    driveUrl: "https://drive.google.com/file/d/1hTyLzp6apDJtxL5jVfssdy7aYCEgB7Sn/view?usp=drivesdk",
+    lines: [
+      { t: 0,   ur: "السلام علیکم ورحمۃ اللہ وبرکاتہ — ترانہِ مدرسہ نور القرآن", my: "အဖွင့် နှုတ်ခွန်းဆက် (အစ)" },
+      { t: 15,  ur: "پاسدارِ دین ہے، یہ چشمۂ عرفان ہے", my: "ပါစ်ဒါရေ ဒီန်ဟယ်· ယေ ကျရှ်မအေ အိရ်ဖားန်ဟယ်" },
+      { t: 25,  ur: "طالبانِ علم کا، یہ اک حسین ایوان ہے", my: "သာလိဗာနေ အိလ်မ်ကာ· ယေ အိက် ဟစီးန် အဲဝါန်ဟယ်" },
+      { t: 36,  ur: "یہ ہے بحرِ علم و حکمت، سنتیں اس میں رواں", my: "ယေ ဟယ် ဗဲဟ်ရေ အိလ်မို ဟိက်မသ် စွန္နသိင်းန် အိစ်မေရဝါန်" },
+      { t: 48,  ur: "درسِ ایمان، درسِ قرآن، اس کی ہے شایان شان", my: "ဒရ်စေ အိမာန် ဒရ်စေ ကုရ်အာန် အိစ်ကိဟယ် ရှားယာနေ ရှားန်" },
+      { t: 60,  ur: "ہے دلِ تاریخ کے حق میں مخزنِ انوار ہے", my: "ဟဲဒိလေ သာရီးခ်ကေ ဟက်မေ မခ်ဇနေ အန်ဝါရ်ဟယ်" },
+      { t: 72,  ur: "نورِ قرآن جس میں نہ ہو، وہ دل نادان ہے", my: "နူရိုကုရ်အာန် ဂျိစေမေ နဟ်ဟို ဝှိုဟ်ဒိလေ နာဒါန်ဟယ်" },
+      { t: 84,  ur: "نورِ قرآن سے دلِ مومن ہوئے تابان ہے", my: "နူရိုကုရ်အာန်စေ ဒိလေမိုမင်န် ဟိုအေ သာဗားန်ဟယ်" },
+      { t: 96,  ur: "نورِ قرآن سے منور یہ، حسین بستان ہے", my: "နူရိုကုရ်အာန်စေ မုနဝရ် ယေ ဟစီးန် ဘုစ်သာန်ဟယ်" },
+      { t: 108, ur: "نکہتِ الفت لٹائی، یہ چمن صبح و مسا", my: "နိက်ဟသေ အုလ်ဖသ် လုတာအီ ယေ ကျမန် စုဗ်ဟိုမဆာ" },
+      { t: 120, ur: "اور سنائی روز ہم کو، نغمۂ حمد و ثنا", my: "အော်ရ် ဆုနာအီ ရိုးဇ်ဟမ်ကို နဂ်မအေ ဟမ်ဒို စနာ" },
+      { t: 132, ur: "ہے سفینہ عاشقوں کا، ساحلِ صدق و صفا", my: "ဟေ စဖီနာ အာရှစ်ကွန်းကာ· ဆာဟိလေ ဆွဒ်ကိုဆွဖာ" },
+      { t: 144, ur: "دنیائے شور و شرر سے پاک، یہ گلزار ہے", my: "ဒွန်ယာအေ ရှိုရိုးရှရရ်စေ ပါက်· ယေ ဂုလ်ဇားရ်ဟယ်" },
+      { t: 156, ur: "رہبرِ راہِ خدا اور گلشنِ سرکار ہے", my: "ရဲဟ်ဗရေ ရာဟေ ခုဒါ အော်ရ် ဂုလ်ရှနေ စရ်ကာရ်ဟယ်" },
+      { t: 168, ur: "محورِ علم و عمل ہے، دارِ شہِ ابرار ہے", my: "မဲဟ်ဝရေ အိလ်မိုအမလ်ဟယ် ဒါရေရှဟေအဗ်ရာရ်ဟယ်" },
+      { t: 180, ur: "عالموں کی، عارفوں کی، آنکھ کا تارا ہے تو", my: "အာလိမွန်ကီ· အာရိဖွန်ကီ အာန်ခ်ကာ သာရာဟယ်သူ" },
+      { t: 192, ur: "اے گلستانِ محمد! پیارا گہوارہ ہے تو", my: "အဲဂုလိစ်သာနေ မုဟမ္မဒ်! ပယာရာ ဂဲဟ်ဝါရာဟယ်သူ" },
+      { t: 204, ur: "عاشقانِ دین کا مسکن، روح کا جلوہ ہے تو", my: "အာရှစ်ကာနေ ဒီန်ကာမက်စကန်· ရူဟကာဂျလ်ဝါဟယ်သူ" },
+      { t: 216, ur: "اے خدا رکھنا سلامت، اس کو تا روزِ جزا", my: "အဲခုဒါ ရခ်နာ စလာမသ် အိစ်ကိုသာ ရိုဇေဂျဇာ" },
+      { t: 228, ur: "دور رکھنا نظرِ بد سے، حاسدوں کی تو سدا", my: "ဒူရ်ရခ်နာ နဇရေဗဒ်စေ ဟာစိဒွန်ကီ သူစဒါ" },
+      { t: 240, ur: "یہ دعا ہے دل سے شائق کی، یہی ماہِ وفا", my: "ယေဒုအာဟယ် ဒိလ်စေရှာအိက်ကီ· ယဟီ မာဟေ ဝဖာ" }
+    ]
+  },
+  {
+    id: "alwida",
+    num: "၂",
+    ar: "الوداع",
+    my: "အလ်ဝိဒါ (နှုတ်ဆက်ကဆွီဒဟ်)",
+    meta: "Urdu & Burmese Lyrics",
+    audioFile: "./audio/alwida.mp3",
+    driveUrl: "https://drive.google.com/file/d/1l3L_7lOXmgBoQAx3czS-_w8PV2BFBoV0/view?usp=drivesdk",
+    lines: [
+      { t: 0,   ur: "ہے دل بے حد یہ افسردہ، نہ کیسے ہوں میں نم دیدہ", my: "ဟဲ ဒီလ်ဘေဟဒ် ယေအဖ်စုရ်ဒါ၊ နာ ကဲဆေဟူးန် မဲနမ်ဒီဒါ" },
+      { t: 18,  ur: "مدرسہ چھوڑ جانا ہے، مدرسہ چھوڑ جانا ہے", my: "မဒရ်ဆာ ချိုရ်ဂျာနာဟဲ၊ မဒရ်ဆာ ချိုရ်ဂျာနာဟဲ" },
+      { t: 36,  ur: "تڑپ جاتا ہے دل میرا، تو آنکھیں نم ہو جاتی ہیں", my: "တရပ် ဂျာတာ ဟဲဒီလ်မေရာ၊ တိုအာခေင်နမ်ဟိုဂျာတီဟဲန်" },
+      { t: 54,  ur: "لرز جاتا بدن میرا، حواسیں گم ہو جاتی ہیں", my: "လရဇ် ဂျာတာ ဘဒန်မေရာ၊ ဟဝါဆေင် ဂုမ်ဟိုဂျာတီဟဲန်" },
+      { t: 72,  ur: "خبر سن کر یہ آزردہ، مدرسہ چھوڑ جانا ہے", my: "ခဘရ် ဆုန်ကရ် ယေ အာဇုရ်ဒါ၊ မဒရ်ဆာ ချိုရ်ဂျာနာဟဲ" },
+      { t: 90,  ur: "وہ اک ہی چھت کے سائے، اہل خانہ کی طرح رہنا", my: "ဝို အစ်က်ဟီ ချတ်ကေ ဆာယေ၊ အဟ်လေ ခါနာကီ တရာရဟ်နာ" },
+      { t: 108, ur: "الجھنا بحث کرنا، پھر سے بھائیوں کی طرح رہنا", my: "အုလဂျ်နာ ဘဟတ်စ် ကရ်နာ၊ ဖိရ်ဆေ ဘာအ်ယိုန်ကီ တရာ ရဟ်နာ" },
+      { t: 126, ur: "میں توڑوں کیسے یہ رشتہ، مدرسہ چھوڑ جانا ہے", my: "မဲတိုရူးန် ကဲဆေ ယေရိရှ်တာ၊ မဒရ်ဆာ ချိုရ်ဂျာနာဟဲ" },
+      { t: 144, ur: "ریاضت ہر ہر لفظوں پر، اور ہر اک باب پہ محنت", my: "ရိယာဇတ် ဟရ်ဟရ်လဖ်ဇိုန်ပရ်၊ အော်ရ် ဟရ်အစ်က်ဘာဘ် ပေ မဟ်နတ်" },
+      { t: 162, ur: "دے آغوش محبت، جیسے سر پر باپ کی شفقت", my: "ဒေ အာဂိုရှေ မိုဟဘ်ဘတ်၊ ဂျဲဆေ ဆရ်ပရ် ဘာပ်ကီ ရှဖ်ကတ်" },
+      { t: 180, ur: "نہ کیسے ہوں دل شکستہ، مدرسہ چھوڑ جانا ہے", my: "နာကဲဆေဟူးန် ဒီလ်ရှီကတ်စ်တာ၊ မဒရ်ဆာ ချိုရ်ဂျာနာဟဲ" },
+      { t: 198, ur: "یہ بیتی ہر گھڑی مجھ کو، ہمیشہ سے ستائے گی", my: "ယေဘီတီ ဟရ်ဂရီ မုဂျ်ကို၊ ဟမေရှာဆေ ဆတာယေဂီ" },
+      { t: 216, ur: "مجھے یادوں کا ہر دن، اک سندیسہ دے کے جائے گی", my: "မုဂျေ ယာဒိုန်ကာ ဟရ်ဒင်န်၊ အစ်က် ဆန်ဒေဆာ ဒေကေ ဂျာယေဂီ" },
+      { t: 234, ur: "ہوں جیون بھر میں غم خوردہ، مدرسہ چھوڑ جانا ہے", my: "ဟူးန် ဂျီဝန်ဘရ် မဲဂမ်ခုရ်ဒါ၊ မဒရ်ဆာ ချိုရ်ဂျာနာဟဲ" },
+      { t: 252, ur: "قیامت میں بھی ہم کو، یا خدا سنگت عطا کرنا", my: "ကယာမတ် မေင်ဘီ ဟမ်ကို၊ ယာခုဒါ ဆန်ဂတ် အတာကရ်နာ" },
+      { t: 270, ur: "دعاؤں سے اساتذہ کی، ہمیں جنت عطا کرنا", my: "ဒုအာအိုန်ဆေ အဆာတိဇာကီ၊ ဟမေင် ဂျန်နတ် အတာ ကရ်နာ" },
+      { t: 288, ur: "روحانی بھی ہو پیوستہ، مدرسہ چھوڑ جانا ہے", my: "ရူဟာနီဘီ ဟိုပေဝတ်စ်တာ၊ မဒရ်ဆာ ချိုရ်ဂျာနာဟဲ" },
+      { t: 306, ur: "اے مادر علم تجھ کو الوداع میں کہہ نہیں سکتا، تیرے بن جی نہیں سکتا جدائی سہہ نہیں سکتا", my: "အဲ မာဒရေအိလ်မ် တုဂျ်ကို အလ်ဝိဒါ မဲကဟ် နဟီင်ဆက်တာ၊ တေရေ ဘင်န် ဂျီနဟီင် ဆက်တာ ဂျုဒါအီ ဆဟ်နဟီင် ဆက်တာ" }
+    ]
+  },
+  {
+    id: "zindagi",
+    num: "၃",
+    ar: "زندگی کا سفر",
+    my: "ဇင်ဒဂီကာ ဆဖရ်",
+    meta: "Zindagi Ka Safar (Urdu & Myanmar)",
+    audioFile: "./audio/zindagi.mp3",
+    driveUrl: "https://drive.google.com/file/d/1clAhQou8Ug2O4thSUKOzL8v04tn77m87/view?usp=drivesdk",
+    lines: [
+      { t: 0,   ur: "زندگی کا سفر ہے بہت مختصر، غفلتوں میں ہی سوئے پڑے بے خبر", my: "ဇင်ဒဂီကာ ဆဖရ်ဟဲ ဗဟုတ် မွခ်တဆရ် ဂဖ်လတို မံဟီ ဆိုအေ ပရေ ဗေခဗရ်" },
+      { t: 20,  ur: "دل کے ہر اک دریچے پہ قفلِ مگر، پیروی نفس کی محوِ شغلِ ضرر", my: "ဒိလ်ကေ ဟရ်အိက် ဒရီကျေပေ ကွဖ်လေ မကရ် ပဲရဝီ နဖ်စ် ကီ မဲဟ်ဝေ ရှုဂ်လေ ဇရရ်" },
+      { t: 40,  ur: "ناصحا تیری ہر بات ہے بے اثر، غفلتوں میں ہی سوئے پڑے بے خبر", my: "နာဆိဟာ တေရီ ဟရ်ဗာတ်ဟဲ ဗေအဆရ် ဂဖ်လတို မံဟီ ဆိုအေ ပရေ ဗေခဗရ်" },
+      { t: 60,  ur: "حق کو سمجھا نہیں، بد کو سوچا نہیں، نفس کی لذتوں کو دبوچا نہیں", my: "ဟက်ကို ဆမ်ဂျာ နဟီ၊ ဗဒ်ကို ဆိုကျာ နဟီ နဖ်စ် ကီ လဇ္ဇတို ကို ဒဗိုကျာ နဟီ" },
+      { t: 80,  ur: "معصیت معصیت پر ہی گزری عمر، غفلتوں میں ہی سوئے پڑے بے خبر", my: "မအ်ဆိယတ်၊ မအ်ဆိယတ် ပရ်ဟီ ဂွဇ်ရီ အွမရ် ဂဖ်လတို မံ ဟီ ဆိုအေ ပရေ ဗေခဗရ်" },
+      { t: 100, ur: "نیکیاں کچھ نہیں آسرا کچھ نہیں، مجھ کو جانا کدھر ہے پتہ کچھ نہیں", my: "နေကိယာ ကွချ်နဟီ၊ အာဆရာ ကွချ်နဟီ မွဂျ်ကို ဂျာနာ ကိဓရ်ဟဲ ပတာ ကွချ်နဟီ" },
+      { t: 120, ur: "منزلیں ہیں کٹھن راستے پر خطر، غفلتوں میں ہی سوئے پڑے بے خبر", my: "မန်ဇိလံ ဟံကဌိန်၊ ရာဆတေ ပွရ်ခတရ် ဂဖ်လတို မံ ဟီ ဆိုအေ ပရေ ဗေခဗရ်" },
+      { t: 140, ur: "تلخیوں شوخیوں میں رہی دوستی، ہر دفعہ بد مزاجی رہی کوستی", my: "တလ်ခိယို၊ ရှိုခိယိုမံ ရဟီ ဒိုဆတီ ဟရ်ဒဖာ ဗဒ်မိဇာဂျီ ရဟီ ကိုဆတီ" },
+      { t: 160, ur: "بدگماں ہی رہا اکثر و بیشتر، غفلتوں میں ہی سوئے پڑے بے خبر", my: "ဗဒ်ဂွမာဟီ ရဟာ အက်ဆရို ဗေရှ်တရ် ဂဖ်လတို မံ ဟီ ဆိုအေ ပရေ ဗေခဗရ်" },
+      { t: 180, ur: "قبر کی وحشتیں دے رہی ہیں صدا، نفس پہ ہر گھڑی ہو رہی ہے جفا", my: "ကဗရ်ကီ ဝဟ်ရှတံ ဒေရဟီဟံ ဆဒါ နဖ်စ်ပေ ဟရ်ဂရီ ဟို ရဟီဟဲဂျဖာ" },
+      { t: 200, ur: "وقت کو ہی گنوایا نہ کی کچھ قدر، غفلتوں میں ہی سوئے پڑے بے خبر", my: "ဝက့်တ်ကိုဟီ ဂဝါ ယာ န ကီ ကွချ်ကဒရ် ဂဖ်လတို မံ ဟီ ဆိုအေ ပရေ ဗေခဗရ်" },
+      { t: 220, ur: "بخش دے میرے مولا سیاہ کار کو، خالی دامن لیے اس خطا کار کو", my: "ဗခ်ရှ်ဒေ မေရေမောင်လာ ဆိယာဟ်ကာရ်ကို ခါလီ ဒါမန် လိအေ အိစ်ခတာကာရ်ကို" },
+      { t: 240, ur: "صدقے محبوب کے کر دے تو درگزر، غفلتوں میں ہی سوئے پڑے بے خبر", my: "ဆဒ်ကေ မဟ်ဗူးဗ်ကေ ကရ်ဒေတူ ဒရ်ဂွဇရ် ဂဖ်လတို မံ ဟီ ဆိုအေ ပရေ ဗေခဗရ်" },
+      { t: 260, ur: "بو بکر و عمر ذوالنورین و حیدر، صدقے آلِ نبی وردِ شام و سحر", my: "ဗူဗကရ်အို အွမရ်၊ ဇွန္ဒူရိုင်းနို ဟိုင်ဒရ် ဆဒ်ကေ အာလေ နဗီ၊ ဝိရ်ဒေ ရှာမို ဆဟရ်" },
+      { t: 280, ur: "ہو کرم کی نظر، غفلتوں میں ہی سوئے پڑے بے خبر", my: "ဟို ကရမ် ကီ နဇရ်၊ ဂဖ်လတို မံ ဟီ ဆိုအေ ပရေ ဗေခဗရ်" },
+      { t: 300, ur: "رحمتِ حق سے مایوس ہوں بھی نہیں، راہِ حق سے تو مانوس ہوں بھی نہیں", my: "ရဟ်မတေ ဟက်ဆေ မာယူးစ် ဘီ နဟီ ရာဟေ ဟက် ဆေ တို မာနူးစ် ဘီ နဟီ" },
+      { t: 320, ur: "ماں کی خاطر ملے ہر دعا کا ثمر، غفلتوں میں ہی سوئے پڑے بے خبر", my: "မဟံကေ ခါတိရ် မိလေ ဟရ်ဒွအာကာ ဆမရ် ဂဖ်လတုံ မံ ဟီ ဆိုအေ ပရေ ဗေခဗရ်" }
+    ]
+  },
+  {
+    id: "mother",
+    num: "၄",
+    ar: "مိဘများကို ပြုစုစောင့်ရှောက်ဖို့",
+    my: "မိခင်မေတ္တာ (မြန်မာကဆွီဒဟ်)",
+    meta: "Myanmar Qasidah",
+    audioFile: "./audio/mother.mp3",
+    driveUrl: "https://drive.google.com/file/d/1EdTwFtNXvZHHF1RDkYc0C-Lv3_r7Bcna/view?usp=drivesdk",
+    lines: [
+      { t: 0,   ur: "", my: "မိဘများကို ပြုစုစောင့်ရှောက်ဖို့ သားသမီးများရဲ့ အပေါ်မှာ ဖရဇ် တာဝန်ပါ" },
+      { t: 18,  ur: "", my: "ကိုယ်ဝန်ဆောင်ချိန်ကာလ မိခင်ဖြစ်သူမှာ အနေအထိုင် အစားအသောက် ရှောင်ကြဉ်ခဲ့ရရှာ" },
+      { t: 36,  ur: "", my: "ဆပ်လို့မကုန်တဲ့ကျေးဇူး မိဘအပေါ်မှာ သားသမီးများရဲ့ တာဝန်ပါ သတိပြုကြပါ" },
+      { t: 54,  ur: "", my: "ဆင်းရဲချို့တဲ့အမေ သူ့ခမျာ သူများတွေလို အားဆေးဝယ်မသောက်နိုင်ခဲ့ရှာ" },
+      { t: 72,  ur: "", my: "ထမင်းရည်ကိုအားပြု သောက်သုံးခဲ့ရရှာ သားသမီးများအတွက် ငဲ့ကာ ဆင်းရဲခံခဲ့ရှာ" },
+      { t: 90,  ur: "", my: "ကိုးလလွယ်လို့ ဆယ်လဖွား အသက်နဲ့ရင်းခဲ့ရှာ မွေးဖွားပေးသည့် မိခင် ကျေးဇူးပါ" },
+      { t: 108, ur: "", my: "အလ္လာဟ်ရှင်ရဲ့ ရဟ်မတ် ပေးသနားပါ ကျွန်တော်မျိုးရဲ့ မိခင်ရဲ့ အပေါ်မှာ" },
+      { t: 126, ur: "", my: "နွေးထွေးလှတဲ့ ရင်ခွင် အမေ့ထံမှာ သာယာပျော်ရွှင်မှုများ ဝေဆာလာ" },
+      { t: 144, ur: "", my: "နေ့ရောညပါ ပွေ့ဖက်အမေဖြစ်သူခင်မျာ ညဘက်ဆိုလဲ အိပ်မပျော် စောင့်ကြည့်ရှာ" },
+      { t: 162, ur: "", my: "မျက်စိရှေ့ရောက် အစားအသောက် စားချင်ပါသော်လည်း သားသမီးများအတွက် ငဲ့ကာ မျိုသိပ်ခဲ့ရရှာ" },
+      { t: 180, ur: "", my: "ဖြူဖွေးသန့်ပြန့်လှတဲ့ အမေ့နို့ချို နေ့ရောညပါ တိုက်ကျွေးခဲ့တာ အမေ့မေတ္တာ" },
+      { t: 198, ur: "", my: "လူလားမြောက်တဲ့ အချိန်ခါ ရောက်ရှိလာ တစိမ့်စိမ့်ကြည့်ပြီး ပီတိဝေဖြာ အမေသူခင်မျာ" },
+      { t: 216, ur: "", my: "မိဘများကို ပြုစုစောင့်ရှောက်ဖို့ သားသမီးများရဲ့ အပေါ်မှာ ဖရဇ် တာဝန်ပါ" }
+    ]
+  }
+];
+
+let activeQ = null;
+let currentIdx = -1;
+let viewMode = 'both';
+let syncMode = false;
+
+const audio = document.getElementById('audioPlayer');
+const statusText = document.getElementById('statusText');
+
+function fmtTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
+function renderTOC() {
+  const box = document.getElementById('tocList');
+  box.innerHTML = '';
+  qasidahs.forEach(q => {
+    const el = document.createElement('div');
+    el.className = 'q-card';
+    el.onclick = () => openQasidah(q.id);
+    el.innerHTML = `
+      <div class="q-num">${q.num}</div>
+      <div class="q-info">
+        <div class="q-ar">${q.ar}</div>
+        <div class="q-my">${q.my}</div>
+        <div class="q-meta">${q.meta}</div>
+      </div>
+      <div class="q-play">▶</div>
+    `;
+    box.appendChild(el);
+  });
+}
+
+function openQasidah(id) {
+  activeQ = qasidahs.find(q => q.id === id);
+  if (!activeQ) return;
+  currentIdx = -1;
+  syncMode = false;
+  document.getElementById('autoSyncBtn').classList.remove('recording');
+  document.getElementById('autoSyncBtn').textContent = '⏱️ Sync ပြန်ချိန်';
+  document.getElementById('exportBtn').style.display = 'none';
+
+  document.getElementById('homeView').style.display = 'none';
+  document.getElementById('playerView').style.display = 'block';
+  document.getElementById('playerBar').style.display = 'block';
+  document.getElementById('backBtn').style.display = 'inline-block';
+
+  document.getElementById('pTitleAr').textContent = activeQ.ar;
+  document.getElementById('pTitleMy').textContent = activeQ.my;
+  document.getElementById('driveLinkBtn').href = activeQ.driveUrl;
+
+  audio.src = activeQ.audioFile;
+  audio.load();
+  statusText.textContent = 'အဆင်သင့် — Play နှိပ်ပါ (သို့) MP3 ရွေးပါ';
+  renderLyrics();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goHome() {
+  audio.pause();
+  document.getElementById('homeView').style.display = 'block';
+  document.getElementById('playerView').style.display = 'none';
+  document.getElementById('playerBar').style.display = 'none';
+  document.getElementById('backBtn').style.display = 'none';
+}
+
+function setView(mode) {
+  viewMode = mode;
+  document.getElementById('toggleBoth').classList.toggle('active', mode === 'both');
+  document.getElementById('toggleUr').classList.toggle('active', mode === 'ur');
+  document.getElementById('toggleMy').classList.toggle('active', mode === 'my');
+  renderLyrics();
+}
+
+function renderLyrics() {
+  if (!activeQ) return;
+  const box = document.getElementById('lyricsBox');
+  box.innerHTML = '';
+  activeQ.lines.forEach((line, idx) => {
+    const card = document.createElement('div');
+    card.className = 'line-card' + (idx === currentIdx ? ' active' : '');
+    card.id = 'line-' + idx;
+    card.onclick = () => onLineClick(idx);
+    let inner = `<div class="line-top">
+      <span class="line-num">#${idx + 1}</span>
+      <span class="line-time" id="time-${idx}">${fmtTime(line.t)}</span>
+    </div>`;
+    if (line.ur && (viewMode === 'both' || viewMode === 'ur')) {
+      inner += `<div class="line-ur">${line.ur}</div>`;
+    }
+    if (line.my && (viewMode === 'both' || viewMode === 'my' || !line.ur)) {
+      inner += `<div class="line-my">${line.my}</div>`;
+    }
+    card.innerHTML = inner;
+    box.appendChild(card);
+  });
+}
+
+function onLineClick(idx) {
+  if (!activeQ) return;
+  if (syncMode) {
+    activeQ.lines[idx].t = Math.floor(audio.currentTime);
+    document.getElementById('time-' + idx).textContent = fmtTime(activeQ.lines[idx].t);
+    highlightLine(idx);
+    statusText.textContent = `#${idx + 1} ကို ${fmtTime(activeQ.lines[idx].t)} မှာ ချိန်ပြီးပါပြီ`;
+  } else {
+    audio.currentTime = activeQ.lines[idx].t;
+    audio.play().catch(() => {});
+    highlightLine(idx);
+  }
+}
+
+function highlightLine(idx) {
+  if (idx === currentIdx) return;
+  if (currentIdx >= 0) {
+    const prev = document.getElementById('line-' + currentIdx);
+    if (prev) prev.classList.remove('active');
+  }
+  currentIdx = idx;
+  const el = document.getElementById('line-' + idx);
+  if (el) {
+    el.classList.add('active');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  statusText.textContent = `လက်ရှိ: #${idx + 1} (${fmtTime(audio.currentTime)})`;
+}
+
+audio.addEventListener('timeupdate', () => {
+  if (syncMode || !activeQ) return;
+  const cur = audio.currentTime;
+  let active = -1;
+  for (let i = 0; i < activeQ.lines.length; i++) {
+    if (cur >= activeQ.lines[i].t) active = i;
+  }
+  if (active >= 0) highlightLine(active);
+});
+
+document.getElementById('mp3Picker').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  audio.src = URL.createObjectURL(file);
+  audio.load();
+  statusText.textContent = `✅ "${file.name}" ထည့်ပြီးပါပြီ — Play နှိပ်ပါ`;
+});
+
+function toggleSyncMode() {
+  syncMode = !syncMode;
+  const btn = document.getElementById('autoSyncBtn');
+  const exp = document.getElementById('exportBtn');
+  btn.classList.toggle('recording', syncMode);
+  btn.textContent = syncMode ? '✅ ချိန်မှု ရပ်ရန်' : '⏱️ Sync ပြန်ချိန်';
+  exp.style.display = syncMode ? 'inline-block' : 'none';
+}
+
+function copyTimestamps() {
+  if (!activeQ) return;
+  const txt = JSON.stringify(activeQ.lines.map((l, i) => ({ line: i + 1, t: l.t })));
+  navigator.clipboard.writeText(txt).then(() => {
+    statusText.textContent = '📋 Timestamps Copy ကူးပြီးပါပြီ!';
+  });
+}
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+renderTOC();
+</script>
+</body>
+</html>

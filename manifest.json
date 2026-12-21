@@ -1,0 +1,22 @@
+{
+  "name": "မဒ်ရစဟ်နူရုလ်ကုရ်အာန် — ကဆွီဒဟ် စုစည်းမှု",
+  "short_name": "Noor-ul-Quran",
+  "description": "Madrasa Noor-ul-Quran Qasidah Collection with Audio-Text Sync",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7f4",
+  "theme_color": "#0e472c",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
