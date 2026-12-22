@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qasidah-pwa-v1';
+const CACHE_NAME = 'qasidah-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
